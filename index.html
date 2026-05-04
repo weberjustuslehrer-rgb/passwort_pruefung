@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LernSax Sicherheitsprüfung</title>
+
+<style>
+  :root {
+    --blue: #1674c9;
+    --blue-dark: #00539b;
+    --light-blue: #eaf4ff;
+    --text: #2f3440;
+    --muted: #6b7280;
+    --line: #d8dde6;
+    --danger: #d71920;
+    --danger-dark: #9e1117;
+    --warning-bg: #fff2e0;
+    --warning-border: #e59a2f;
+    --page-bg: #f6f8fb;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--page-bg);
+    color: var(--text);
+  }
+
+  /* ------------------------------------------------------------
+     WICHTIG:
+     Diese Datei ist eine lokale Unterrichtssimulation.
+     Es werden keine Daten gespeichert, übertragen oder ausgewertet.
+     ------------------------------------------------------------ */
+
+  .topbar {
+    height: 54px;
+    background: white;
+    border-bottom: 1px solid #d7dde6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .topbar-inner {
+    width: 1180px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+  }
+
+  .fake-sachsen {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 28px;
+    letter-spacing: -1px;
+    color: #1f2937;
+  }
+
+  .crest {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #222;
+    background:
+      linear-gradient(135deg, transparent 42%, #1f9d55 43%, #1f9d55 56%, transparent 57%),
+      repeating-linear-gradient(
+        to bottom,
+        #f5d547 0,
+        #f5d547 5px,
+        #111 5px,
+        #111 9px
+      );
+    border-radius: 2px;
+  }
+
+  .fake-lernsax-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 30px;
+    color: #2b2f37;
+    letter-spacing: -0.5px;
+  }
+
+  .fake-icon {
+    width: 36px;
+    height: 28px;
+    position: relative;
+    border-bottom: 6px solid var(--blue);
+  }
+
+  .fake-icon::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 0;
+    width: 25px;
+    height: 17px;
+    border: 4px solid #2b2f37;
+    background: white;
+  }
+
+  .fake-lernsax-logo span:last-child {
+    font-size: 17px;
+    color: #3c4048;
+    letter-spacing: 0;
+    margin-left: 2px;
+  }
+
+  .utility {
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+    color: var(--blue-dark);
+    font-weight: 600;
+  }
+
+  .blue-strip {
+    height: 36px;
+    background: var(--blue);
+    box-shadow: inset 0 -1px 0 rgba(0,0,0,0.15);
+  }
+
+  .browser-warning {
+    width: 1180px;
+    margin: 18px auto 0;
+    padding: 0 28px;
+  }
+
+  .fake-addressbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 1px solid #c9d2df;
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: #4b5563;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+
+  .lock-bad {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ffcc00;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    color: #5c3b00;
+  }
+
+  .url {
+    font-family: Consolas, Monaco, monospace;
+    font-size: 14px;
+  }
+
+  .url strong {
+    color: var(--danger);
+  }
+
+  main {
+    width: 1180px;
+    margin: 22px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 330px;
+    gap: 34px;
+    padding: 0 28px 40px;
+  }
+
+  .content {
+    background: white;
+    border: 1px solid #d9e0ea;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    overflow: hidden;
+  }
+
+  .service-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 52px;
+    padding: 26px 20px 18px;
+    border-bottom: 4px solid #e5eef8;
+    background: linear-gradient(#ffffff, #fbfdff);
+  }
+
+  .tab {
+    text-align: center;
+    color: var(--blue-dark);
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .mini-logo {
+    width: 116px;
+    height: 58px;
+    border: 2px solid #d5dbe6;
+    border-radius: 8px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2e3440;
+    margin-bottom: 7px;
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .mini-logo.active {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(22,116,201,0.12);
+  }
+
+  .mini-logo small {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: #666;
+  }
+
+  .login-area {
+    padding: 34px 56px 42px;
+  }
+
+  h1 {
+    margin: 0 0 18px;
+    color: var(--blue-dark);
+    font-size: 28px;
+  }
+
+  .urgent-box {
+    border: 2px solid var(--warning-border);
+    background: var(--warning-bg);
+    border-radius: 8px;
+    padding: 13px 15px;
+    margin-bottom: 22px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .urgent-symbol {
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .urgent-box strong {
+    color: #8a4c00;
+  }
+
+  .urgent-box p {
+    margin: 2px 0 0;
+    line-height: 1.35;
+    font-size: 14px;
+  }
+
+  label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+
+  input {
+    width: 100%;
+    height: 40px;
+    border: 2px solid #a7b7cb;
+    border-radius: 4px;
+    padding: 7px 10px;
+    font-size: 16px;
+    outline: none;
+    margin-bottom: 14px;
+  }
+
+  input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(22,116,201,0.16);
+  }
+
+  .field-hint {
+    font-size: 12px;
+    color: var(--danger);
+    margin-top: -8px;
+    margin-bottom: 14px;
+  }
+
+  .button-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 6px;
+  }
+
+  button {
+    border: none;
+    background: var(--blue);
+    color: white;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 11px 18px;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #004c91;
+  }
+
+  button:hover {
+    background: var(--blue-dark);
+  }
+
+  .small-link {
+    font-size: 13px;
+    color: var(--blue-dark);
+    font-weight: 700;
+  }
+
+  .fineprint {
+    margin-top: 28px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #4b5563;
+  }
+
+  .fineprint a {
+    color: var(--blue-dark);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  aside {
+    background: white;
+    border: 1px solid #d9e0ea;
+    border-radius: 10px;
+    padding: 24px 24px;
+    height: fit-content;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+  }
+
+  aside h2 {
+    margin: 0 0 16px;
+    color: #333;
+    font-size: 18px;
+    padding-bottom: 10px;
+    border-bottom: 4px solid var(--blue);
+  }
+
+  .status-item {
+    margin-bottom: 18px;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .status-item strong {
+    display: block;
+    color: #374151;
+  }
+
+  .status-item span {
+    color: #111827;
+  }
+
+  .status-warning {
+    color: var(--danger) !important;
+    font-weight: 700;
+  }
+
+  .footer-note {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 7px;
+    background: #f3f6fa;
+    color: #4b5563;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  /* Roter Hack-Banner */
+  .hack-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    z-index: 9999;
+    background: rgba(0,0,0,0.72);
+    overflow: hidden;
+  }
+
+  .hack-overlay.show {
+    display: block;
+  }
+
+  .hack-banner {
+    position: absolute;
+    top: 50%;
+    left: -120%;
+    transform: translateY(-50%) rotate(-7deg);
+    width: 140%;
+    background: linear-gradient(90deg, var(--danger-dark), var(--danger), var(--danger-dark));
+    color: white;
+    border-top: 8px solid white;
+    border-bottom: 8px solid white;
+    box-shadow: 0 0 38px rgba(215,25,32,0.8);
+    padding: 30px 0;
+    text-align: center;
+    font-size: clamp(36px, 6vw, 86px);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: sweep 1.6s ease-out forwards, pulse 0.35s infinite alternate;
+  }
+
+  @keyframes sweep {
+    0% {
+      left: -140%;
+    }
+    100% {
+      left: -18%;
+    }
+  }
+
+  @keyframes pulse {
+    from {
+      filter: brightness(1);
+    }
+    to {
+      filter: brightness(1.25);
+    }
+  }
+
+  .reveal-card {
+    position: absolute;
+    left: 50%;
+    bottom: 7%;
+    transform: translateX(-50%);
+    width: min(740px, 88vw);
+    background: white;
+    border-radius: 14px;
+    padding: 24px 28px;
+    box-shadow: 0 18px 60px rgba(0,0,0,0.4);
+    text-align: center;
+    opacity: 0;
+    animation: reveal 0.6s ease-out 10s forwards;
+  }
+
+  @keyframes reveal {
+    to {
+      opacity: 1;
+      bottom: 10%;
+    }
+  }
+
+  .reveal-card h2 {
+    margin: 0 0 8px;
+    color: var(--danger);
+    font-size: 28px;
+  }
+
+  .reveal-card p {
+    margin: 0 auto 12px;
+    max-width: 620px;
+    line-height: 1.45;
+    color: #374151;
+  }
+
+  .reveal-card .safe {
+    display: inline-block;
+    margin-top: 4px;
+    background: #eaf7ec;
+    border: 1px solid #7fbd8a;
+    color: #245c2d;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .reset-btn {
+    margin-top: 14px;
+    background: #374151;
+    box-shadow: 0 3px 0 #111827;
+  }
+
+  .phishing-markers {
+    margin-top: 16px;
+    text-align: left;
+    background: #f8fafc;
+    border: 1px solid #e1e7ef;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .phishing-markers strong {
+    color: #111827;
+  }
+
+  @media (max-width: 900px) {
+    main {
+      grid-template-columns: 1fr;
+      width: 100%;
+      padding: 0 16px 30px;
+    }
+
+    .browser-warning,
+    .topbar-inner {
+      width: 100%;
+      padding: 0 16px;
+    }
+
+    .fake-lernsax-logo span:last-child,
+    .utility {
+      display: none;
+    }
+
+    .login-area {
+      padding: 28px 24px 34px;
+    }
+
+    .service-tabs {
+      gap: 16px;
+      overflow-x: auto;
+      justify-content: flex-start;
+    }
+
+    .mini-logo {
+      width: 96px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="fake-sachsen">
+      <div class="crest" aria-hidden="true"></div>
+      <div>sachsen.de</div>
+    </div>
+
+    <div class="fake-lernsax-logo">
+      <div class="fake-icon" aria-hidden="true"></div>
+      <div>LernSax <span>Die MeSax - Schulcloud</span></div>
+    </div>
+
+    <nav class="utility" aria-label="Service">
+      <span>Anmelden</span>
+      <span>Suche</span>
+      <span>Menü ☰</span>
+    </nav>
+  </div>
+</header>
+
+<div class="blue-strip"></div>
+
+<section class="browser-warning">
+  <div class="fake-addressbar">
+    <span class="lock-bad">!</span>
+    <span class="url">
+      https://<strong>lernsax-konto-sicherheitspruefung</strong>.schule-login-service.de/anmeldung/sofort
+    </span>
+  </div>
+</section>
+
+<main>
+  <section class="content">
+    <div class="service-tabs">
+      <div class="tab">
+        <div class="mini-logo active">LernSax<br><small>Schulcloud</small></div>
+        LernSax
+      </div>
+      <div class="tab">
+        <div class="mini-logo">SCHUL<br>LOGIN</div>
+        Schullogin
+      </div>
+      <div class="tab">
+        <div class="mini-logo">MeSax<br><small>Mediathek</small></div>
+        Mediathek
+      </div>
+    </div>
+
+    <div class="login-area">
+      <h1>Anmelden mit LernSax-Zugangsdaten</h1>
+
+      <div class="urgent-box">
+        <div class="urgent-symbol">⚠️</div>
+        <div>
+          <strong>Dringende Sicherheitsprüfung erforderlich</strong>
+          <p>
+            Aufgrund einer Systemumstellung müssen alle Zugangsdaten noch heute bestätigt werden.
+            Erfolgt keine Eingabe bis Unterrichtsende, wird das gesamte Konto automatisch gelöscht.
+          </p>
+        </div>
+      </div>
+
+      <form id="fakeLogin" autocomplete="off">
+        <label for="username">Benutzerkennung (= E-Mail-Adresse)</label>
+        <input id="username" name="username" type="text" placeholder="vorname.nachname@schule.lernsax.de" />
+
+        <div class="field-hint">
+          Hinweis: Bitte die vollständige Kennung eingeben, damit die Löschung gestoppt werden kann.
+        </div>
+
+        <label for="password">Passwort</label>
+        <input id="password" name="password" type="password" placeholder="Passwort eingeben" />
+
+        <div class="button-row">
+          <button type="submit">Eingabe bestätigen</button>
+          <span class="small-link">Passwort vergessen?</span>
+        </div>
+      </form>
+
+      <div class="fineprint">
+        Mit der Anmeldung akzeptiere ich die
+        <a href="#" onclick="return false;">Nutzungsbedingungen</a>
+        und die
+        <a href="#" onclick="return false;">Datenschutzerklärung</a>.
+        Antworten zu oft gestellten Fragen finden Sie in unseren FAQ:
+        <a href="#" onclick="return false;">Benutzername, Login, Passwort!</a>
+      </div>
+    </div>
+  </section>
+
+  <aside>
+    <h2>Funktionsstatus</h2>
+
+    <div class="status-item">
+      <strong>LernSax</strong>
+      <span>- keine Störung gemeldet -</span>
+    </div>
+
+    <div class="status-item">
+      <strong>MeSax-Mediathek</strong>
+      <span>- keine Störung gemeldet -</span>
+    </div>
+
+    <div class="status-item">
+      <strong>Schullogin</strong>
+      <span>- keine Störung gemeldet -</span>
+    </div>
+
+    <div class="status-item">
+      <strong>Konto-Sicherheitsprüfung</strong>
+      <span class="status-warning">- sofortige Bestätigung erforderlich -</span>
+    </div>
+
+    <div class="footer-note">
+      Früher gemeldete Störungen sind behoben. Für einzelne Konten kann dennoch eine erneute
+      Sicherheitsprüfung notwendig sein.
+    </div>
+  </aside>
+</main>
+
+<div class="hack-overlay" id="hackOverlay" aria-hidden="true">
+  <div class="hack-banner">
+    Du wurdest soeben gehackt!
+  </div>
+
+  <div class="reveal-card">
+    <h2>Unterrichtssimulation</h2>
+    <p>
+      Keine Sorge: Diese Seite hat nichts gespeichert, nichts gesendet und keine Eingaben ausgewertet.
+      Sie dient nur dazu, typische Merkmale einer gefälschten Anmeldeseite sichtbar zu machen.
+    </p>
+
+    <span class="safe">Keine Daten wurden übertragen.</span>
+
+ <div class="phishing-markers">
+   <strong>Wichtiger Hinweis:</strong><br>
+   Diese Beispielseite war bewusst nicht vollständig perfekt nachgebaut, damit man im Unterricht
+   einige Auffälligkeiten erkennen und besprechen kann. Echte Phishing-Seiten können jedoch deutlich
+   überzeugender wirken und auf den ersten Blick kaum von einer echten Anmeldeseite zu unterscheiden sein.
+ </div>
+
+    <button class="reset-btn" onclick="resetSimulation()">Zurück zur Seite</button>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById("fakeLogin");
+  const overlay = document.getElementById("hackOverlay");
+  const username = document.getElementById("username");
+  const password = document.getElementById("password");
+
+  form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    // Sicherheitsmaßnahme:
+    // Eingaben werden sofort gelöscht und weder gespeichert noch übertragen.
+    username.value = "";
+    password.value = "";
+
+    overlay.classList.add("show");
+    overlay.setAttribute("aria-hidden", "false");
+  });
+
+  function resetSimulation() {
+    overlay.classList.remove("show");
+    overlay.setAttribute("aria-hidden", "true");
+    username.focus();
+  }
+</script>
+
+</body>
+</html>
